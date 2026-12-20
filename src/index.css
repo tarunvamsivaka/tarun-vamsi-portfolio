@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vermilion: #E8531E;
+  --color-vermilion-deep: #DC4A1A;
+  --color-vermilion-bright: #F2602C;
+  --color-vermilion-soft: #FFF3EE;
+  --color-obsidian: #0E0E0E;
+  --color-obsidian-card: #141414;
+  --color-obsidian-elevated: #1C1C1E;
+  --color-obsidian-border: #262629;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+  --hero-top: #D94818;
+  --hero-mid: #E8531E;
+  --hero-bot: #EE612D;
+  --accent: #E8531E;
+  --ink: #111111;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  background-color: #FFFFFF;
+  color: #111111;
+  font-family: var(--font-sans);
+}
+
+/* Dribbble 27497608 Burnt-Orange Hero Canvas */
+.hero-canvas {
+  background:
+    radial-gradient(circle at 52% 42%, rgba(255, 130, 74, 0.36) 0%, rgba(217, 72, 24, 0) 60%),
+    linear-gradient(180deg, var(--hero-top) 0%, var(--hero-mid) 54%, var(--hero-bot) 100%);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Architectural hairline grid + subtle crosshair intersections */
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+  background-size: 20% 25%;
+}
+
+.hero-crosshairs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.45) 1px, transparent 1.5px);
+  background-size: 20% 25%;
+  background-position: -0.5px -0.5px;
+}
+
+.editorial-grid-light {
+  background-image: linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+  background-size: 25% 100%;
+}
+
+.editorial-grid-dark {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 25% 100%;
+}
+
+.hero-watermark {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  color: rgba(255, 255, 255, 0.14);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hero-name-display {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+.portrait-blend {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, black 7%, black 78%, transparent 100%),
+    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, black 7%, black 78%, transparent 100%),
+    linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.nav-scrolled {
+  background-color: rgba(14, 14, 14, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0E0E0E;
+}
+::-webkit-scrollbar-thumb {
+  background: #2C2C30;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E8531E;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #E8531E;
+  outline-offset: 2px;
+}
